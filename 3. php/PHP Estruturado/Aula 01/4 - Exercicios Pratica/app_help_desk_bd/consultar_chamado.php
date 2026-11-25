@@ -1,29 +1,31 @@
 <?php
 require_once "valida_acesso.php";
-  require "config.php";
-if($_SESSION['perfil']!='Adm'){
-    $sql="SELECT * FROM chamados WHERE id_usuario={$_SESSION['id']}";
+require "config.php";
 
+if($_SESSION['perfil'] != 'Adm'){
+    $sql = "SELECT * FROM chamados WHERE id_usuario = {$_SESSION['id']}";
 } else{
-    $sql="SELECT * FROM chamados";
+    $sql = "SELECT * FROM chamados";
 }
-$res =$conexao->query($sql);
-$qtd =$res->num_rows;
-$sql ="SELECT * FROM usuarios";
+$res = $conexao->query($sql);
+$qtd = $res->num_rows;
 
-$resusuarios=$conexao->query($sql);
-$qtdusuarios=$resusuarios->num_rows;
+$sql = "SELECT * FROM usuarios";
+$resusuarios = $conexao->query($sql);
+$qtdusuarios = $resusuarios->num_rows;
 ?>
 
 <html>
   <head>
     <meta charset="utf-8" />
-    <title>Consulta- Memorialis</title>
+    <title>Consulta - Memorialis</title>
 
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
-<style>
-    * {
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -43,12 +45,18 @@ $qtdusuarios=$resusuarios->num_rows;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
-        .row {
+        .row-container {
             width: 100%;
-            max-width: 400px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card-consultar-chamado {
+            width: 100%;
+            max-width: 650px;
         }
 
         .card {
@@ -66,13 +74,8 @@ $qtdusuarios=$resusuarios->num_rows;
             font-size: 1.2rem;
             font-weight: 600;
             color: #d4af37;
-            padding: 28px 24px 22px 24px;
+            padding: 24px;
             border-bottom: 1px solid #2b3342;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
         }
 
         .card-header h1 {
@@ -81,75 +84,51 @@ $qtdusuarios=$resusuarios->num_rows;
             letter-spacing: 1px;
             font-weight: 600;
             color: #d4af37;
-        }
-
-        .card-header img {
-            height: 120px;
-            width: auto;
-        }
-
-        span {
-            color: #e2e8f0;
+            margin: 0;
         }
 
         .card-body {
             padding: 28px;
         }
 
-        .form-group {
+        .chamado-item {
+            background-color: #14171f !important;
+            border: 1px solid #323c50 !important;
+            border-radius: 8px !important;
             margin-bottom: 16px;
         }
-        select{
-             width: 100%;
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
+
+        .chamado-item .card-body {
+            padding: 20px;
+        }
+
+        .card-title {
             color: #f1f5f9;
-            background-color: #14171f;
-            border: 1px solid #323c50;
-            border-radius: 8px;
-            outline: none;
-            transition: all 0.2s ease;
-        }
-        .form-control {
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 0.95rem;
             font-family: 'Inter', sans-serif;
-            color: #f1f5f9;
-            background-color: #14171f;
-            border: 1px solid #323c50;
-            border-radius: 8px;
-            outline: none;
-            transition: all 0.2s ease;
+            font-size: 1.1rem;
+            font-weight: 600;
         }
 
-        .form-control:focus {
-            background-color: #1c212c;
-            border-color: #d4af37;
+        .card-subtitle {
+            color: #94a3b8 !important;
+            font-size: 0.9rem;
         }
 
-        .form-control::placeholder {
-            color: #64748b;
-        }
-
-        .text-danger {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            font-size: 0.875rem;
-            padding: 10px 14px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(239, 68, 68, 0.2);
+        .card-text {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-top: 8px;
         }
 
         a {
             text-decoration: none;
             color: #d4af37;
             transition: color 0.2s ease;
-            
-            
-            
+        }
+
+        a:hover {
+            color: #f3d060;
+            text-decoration: underline;
         }
 
         .btn {
@@ -166,63 +145,64 @@ $qtdusuarios=$resusuarios->num_rows;
             transition: background-color 0.2s ease;
         }
 
-        .btn-info {
+        .btn-warning {
             background-color: #2b3342;
             color: #f1f5f9;
-            
+            border: 1px solid #323c50;
         }
 
-        .btn-info:hover {
+        .btn-warning:hover {
             background-color: #3b455c;
+            color: #d4af37;
         }
     </style>
   </head>
 
   <body>
 
-    <nav class="navbar navbar-dark bg-dark">
-      <a class="navbar-brand" href="home.php">
-        <img src="img/help-desk-logo.png" width="30" height="30" class="d-inline-block align-top" alt="">
-        Memorialis
-      </a>
-    </nav>
+    <?php include_once "header.php"; ?>
 
     <div class="container">    
-      <div class="row">
-
+      <div class="row-container">
         <div class="card-consultar-chamado">
           <div class="card">
             <div class="card-header">
-             <h1>Consulta de Chamado</h1>
+              <h1>Consulta de Chamados</h1>
             </div>
             
             <div class="card-body">
               <?php while($row = $res->fetch_object()){ ?>
-              <div class="card mb-3 bg-light">
+              <div class="card chamado-item">
                 <div class="card-body">
-                    <h5 class="card-title"><?php echo $row->titulo?></h5>
-                    <h6 class="card-subtitle mb-2 text-muted">Categoria:<?php echo $row->categoria?></h5>
-                    <p class="card-text">Descrição:<?php echo $row->descricao?></p>
-                    <h6 class="card-subtitle mb-2 text-muted" style="text-align:right;">
-<?php 
-                    $idchamado = $row -> id_chamado;
-                    $idusuario = $row -> id_usuario;
-                    $resusuarios->data_seek(0);
-while ($user =$resusuarios->fetch_object()){
-    if ($user->id_usuario==$idusuario){
-        echo '<p style=color:green;margin-bottom:2px;>Usuário:'. $user-> nome.'</p>';
-    break;
-    }
-}
-?>
-</h6>
-<h6 class="card-text" style="text-align:right;">Ordem de serviço:<?php echo $row->id_chamado?></h6>
-</div>
+                    <h5 class="card-title"><?php echo $row->titulo; ?></h5>
+                    <h6 class="card-subtitle mb-2">Categoria: <?php echo $row->categoria; ?></h6>
+                    <p class="card-text"><strong>Descrição:</strong> <?php echo $row->descricao; ?></p>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #2b3342; padding-top: 10px;">
+                        <h6 class="card-text" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+                            Ordem de serviço: #<?php echo $row->id_chamado; ?>
+                        </h6>
+                        
+                        <h6 class="card-subtitle mb-0" style="text-align: right;">
+                            <?php 
+                            $idchamado = $row->id_chamado;
+                            $idusuario = $row->id_usuario;
+                            $resusuarios->data_seek(0);
+                            while ($user = $resusuarios->fetch_object()){
+                                if ($user->id_usuario == $idusuario){
+                                    echo '<span style="color: #4ade80; font-size: 0.85rem; font-weight: 500;">Usuário: '. $user->nome .'</span>';
+                                    break;
+                                }
+                            }
+                            ?>
+                        </h6>
+                    </div>
+                </div>
               </div>
               <?php } ?>
               
-              <div class="row mt-5">
-                <div class="col-6">
+              <div class="row mt-4" style="margin: 0;">
+                <div class="col-12 px-0">
                   <a class="btn btn-lg btn-warning btn-block" href="home.php">Voltar</a>
                 </div>
               </div>
@@ -232,3 +212,4 @@ while ($user =$resusuarios->fetch_object()){
       </div>
     </div>
   </body>
+</html>

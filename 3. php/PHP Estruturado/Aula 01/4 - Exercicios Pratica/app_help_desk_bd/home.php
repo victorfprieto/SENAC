@@ -1,5 +1,5 @@
 <?php 
-    require "valida_acesso.php";
+    require_once "valida_acesso.php";
 ?>
 
 <!DOCTYPE html>
@@ -25,63 +25,6 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-        }
-
-        nav {
-            background-color: #1c212c;
-            border-bottom: 1px solid #2b3342;
-            padding: 16px 32px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        nav img {
-            height: 42px;
-            width: auto;
-        }
-
-        nav h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 18px;
-            letter-spacing: 1px;
-            font-weight: 600;
-            margin-left: 8px;
-            color: #d4af37;
-        }
-
-        .nav-brand-group {
-            display: flex;
-            align-items: center;
-        }
-
-        .navbar-nav {
-            list-style: none;
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-link {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #94a3b8;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            transition: all 0.2s ease;
-        }
-
-        .nav-link:hover {
-            color: #d4af37;
-            background-color: #2b3342;
         }
 
         .container {
@@ -147,24 +90,7 @@
     </style>
 </head>
 <body>
-
-    <nav>
-        <div class="nav-brand-group">
-            <a href="#" class="nav-brand">
-                <img src="img/help-desk-logo.png" alt="Logo Cemitério">
-            </a>
-            <h1>Cemitério Memorial</h1>
-        </div>
-
-        <ul class="navbar-nav" style="display: flex; align-items: center; gap: 20px;">
-            <li class="item" style="color: #e2e8f0; font-size: 0.95rem; font-weight: 500;">
-                Bem-vindo, <strong><?php echo $_SESSION['nome']; ?></strong>
-            </li>
-            <li class="item">
-                <a href="logoff.php" class="nav-link">Encerrar Sessão</a>
-            </li>
-        </ul>
-    </nav>
+    <?php include_once "header.php"; ?>
 
     <div class="container">
         <div class="row">

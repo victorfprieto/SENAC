@@ -2,7 +2,7 @@
 require_once "valida_acesso.php";
 require "config.php";
 
-if($_SESSION['perfil'] != 'Adm'){
+if($_SESSION['perfil'] != 'Administrador'){
     $sql = "SELECT * FROM chamados WHERE id_usuario = {$_SESSION['id']}";
 } else{
     $sql = "SELECT * FROM chamados";

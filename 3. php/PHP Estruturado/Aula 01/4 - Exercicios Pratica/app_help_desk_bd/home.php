@@ -37,7 +37,7 @@
 
         .row {
             width: 100%;
-            max-width: 600px;
+            max-width: 700px;
         }
 
         .card {
@@ -67,7 +67,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 48px;
+            gap: 36px;
             max-width: 100%;
         }
 
@@ -76,7 +76,7 @@
         }
 
         .card-body img {
-            width: 72px;
+            width: 64px;
             height: auto;
             transition: transform 0.2s ease, opacity 0.2s ease;
             opacity: 0.85;
@@ -90,6 +90,7 @@
     </style>
 </head>
 <body>
+
     <?php include_once "header.php"; ?>
 
     <div class="container">
@@ -102,15 +103,21 @@
                     <div class="row">
                         <div>
                             <a href="abrir_chamado.php" title="Abrir Solicitação">
-                                <img src="img/abrir-chamado.png" alt="Ícone Registrar Solicitação">
+                                <img src="img/abrir-chamado.png" alt="Abrir Chamado">
                             </a>
-                            <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Nova Solicitação</p>
+                            <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Abrir Chamado</p>
                         </div>
                         <div>
                             <a href="consultar_chamado.php" title="Consultar Chamados">
-                                <img src="img/consultar-chamado.png" alt="Ícone Consultar Solicitações">
+                                <img src="img/consultar-chamado.png" alt="Consultar Chamado">
                             </a>
-                            <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Consultar Registros</p>
+                            <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Consultar Chamado</p>
+                        </div>
+                        <div>
+                            <a href="editar_chamado.php" title="Editar Chamado">
+                                <img src="img/editar-chamado.png" alt="Editar Chamado">
+                            </a>
+                            <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Editar Chamado</p>
                         </div>
                     </div>
                 </div>

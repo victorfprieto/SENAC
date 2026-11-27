@@ -201,11 +201,6 @@
                             <textarea name="descricaotecnico" class="form-control" rows="3" required><?php echo trim($row->descricaotecnico ?? ''); ?></textarea>
                         </div>
 
-                        <div class="form-group">
-                            <label>Valor</label>
-                            <input name="valor" type="text" class="form-control" value="<?php print $row->valor ?? ''; ?>" required>
-                        </div>
-
                         <div class="row mt-4">
                             <div class="col-6">
                                 <a class="btn btn-warning" href="editar_chamado.php">Cancelar</a>

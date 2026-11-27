@@ -181,7 +181,6 @@
                 print "<th scope='col' class='hide-on-small'>Descrição do Usuário</th>";
                 print "<th scope='col' class='hide-on-small'>Descrição do Técnico</th>";
                 print "<th scope='col' class='hide-on-small'>Status</th>";
-                print "<th scope='col' class='hide-on-small'>Valor</th>";
                 print "<th scope='col' class='hide-on-small'>Usuário</th>";
                 print "<th scope='col'>Editar</th>";
                 print "<th scope='col' class='hide-on-extra-small'>Excluir</th>";
@@ -196,9 +195,7 @@
                     print "<td class='hide-on-small'>" . $row->categoria . "</td>";
                     print "<td class='hide-on-small'>" . $row->descricao . "</td>";
                     print "<td class='hide-on-small'>" . ($row->descricaotecnico ?? '-') . "</td>";
-                    // Usa ucfirst para garantir que apareça "Aberto" com maiúscula
                     print "<td class='hide-on-small'>" . ucfirst($row->statuschamado ?? 'Aberto') . "</td>";                    
-                    print "<td class='hide-on-small'>R$ " . ($row->valor ?? '0,00') . "</td>";                    
 
                     $idusuario = $row->id_usuario;
                     $resusuarios->data_seek(0); 

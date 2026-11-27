@@ -7,6 +7,7 @@
         <meta charset="utf-8" />
         <title>Abrir Chamado - Memorialis</title>
 
+        <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
         <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
         
         <style>

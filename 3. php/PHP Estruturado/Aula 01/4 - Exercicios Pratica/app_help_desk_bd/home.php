@@ -8,7 +8,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cemitério Memorial - Menu Principal</title>
-
+    
+    <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <style>
@@ -103,19 +104,19 @@
                     <div class="row">
                         <div>
                             <a href="abrir_chamado.php" title="Abrir Solicitação">
-                                <img src="img/abrir-chamado.png" alt="Abrir Chamado">
+                                <img src="img/abrir_chamado.png" alt="Abrir Chamado">
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Abrir Chamado</p>
                         </div>
                         <div>
                             <a href="consultar_chamado.php" title="Consultar Chamados">
-                                <img src="img/consultar-chamado.png" alt="Consultar Chamado">
+                                <img src="img/consultar_chamado.png" alt="Consultar Chamado">
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Consultar Chamado</p>
                         </div>
                         <div>
                             <a href="editar_chamado.php" title="Editar Chamado">
-                                <img src="img/editar-chamado.png" alt="Editar Chamado">
+                                <img src="img/editar_chamado.png" alt="Editar Chamado">
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Editar Chamado</p>
                         </div>

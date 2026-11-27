@@ -64,7 +64,7 @@
     .thead-light th {
         background-color: #14171f !important;
         color: #d4af37 !important;
-        font-family: 'Cinzel', serif;
+        font-family: 'Inter', serif;
         border-color: #2b3342 !important;
         font-weight: 600;
         text-align: center;
@@ -219,7 +219,7 @@
       ?>
 
       <div class="btn-voltar-container">
-          <a href="home.php" class="btn btn-voltar">Voltar para a Home</a>
+          <a href="home.php" class="btn btn-voltar">Voltar</a>
       </div>
   </div>
 

@@ -2,8 +2,8 @@
     require_once "valida_acesso.php";
     require "config.php";
 
-    // Restringe os chamados caso não seja Administrador
-    if($_SESSION['perfil'] != 'Administrador'){
+    // Restringe os chamados caso não seja Administrador ou Técnico
+    if($_SESSION['perfil'] != 'Administrador' && $_SESSION['perfil'] != 'Tecnico'){
         $sql = "SELECT * FROM chamados WHERE id_usuario = {$_SESSION['id']}";
     } else {
         $sql = "SELECT * FROM chamados";
@@ -64,7 +64,7 @@
     .thead-light th {
         background-color: #14171f !important;
         color: #d4af37 !important;
-        font-family: 'Inter', serif;
+        font-family: 'Cinzel', serif;
         border-color: #2b3342 !important;
         font-weight: 600;
         text-align: center;
@@ -206,7 +206,13 @@
                         }
                     }
                     
-                    print "<td><button class='btn btn-success btn-sm' onclick=\"location.href='edit_chamado.php?id=". $row->id_chamado . "';\">Editar</button></td>";
+                    // Botão de editar disponível apenas para Adm ou Tecnico
+                    if (isset($_SESSION['perfil']) && ($_SESSION['perfil'] === 'Administrador' || $_SESSION['perfil'] === 'Tecnico')) {
+                        print "<td><button class='btn btn-success btn-sm' onclick=\"location.href='edit_chamado.php?id=". $row->id_chamado . "';\">Editar</button></td>";
+                    } else {
+                        print "<td><span style='color: #64748b;'>-</span></td>";
+                    }
+
                     print "<td class='hide-on-extra-small'><button class='btn btn-danger btn-sm' onclick=\"confirmDeletion(". $row->id_chamado . ");\">Excluir</button></td>";
                     print "</tr>";        
                 }
@@ -214,7 +220,7 @@
                 print "</table>";
                 print "</div>";
             } else {
-                print "<div class='alert-vazio'>Nenhum chamado encontrado para edição.</div>";
+                print "<div class='alert-vazio'>Nenhum chamado encontrado.</div>";
             }
       ?>
 

@@ -114,12 +114,20 @@
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Consultar Chamado</p>
                         </div>
+
+                        <?php 
+                            if (isset($_SESSION['perfil']) && ($_SESSION['perfil'] === 'Administrador' || $_SESSION['perfil'] === 'Tecnico')) { 
+                        ?>
                         <div>
                             <a href="editar_chamado.php" title="Editar Chamado">
                                 <img src="img/editar_chamado.png" alt="Editar Chamado">
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Editar Chamado</p>
                         </div>
+                        <?php 
+                            } 
+                        ?>
+
                     </div>
                 </div>
             </div>

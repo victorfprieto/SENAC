@@ -2,6 +2,11 @@
     require_once "valida_acesso.php";
     require_once "config.php";
 
+    if (!isset($_SESSION['perfil']) || ($_SESSION['perfil'] !== 'Administrador' && $_SESSION['perfil'] !== 'Tecnico')) {
+        header("Location: editar_chamado.php");
+        exit;
+    }
+
     $id = intval($_GET['id'] ?? 0);
     $sql = "SELECT * FROM chamados WHERE id_chamado = {$id}";
     $res = $conexao->query($sql);

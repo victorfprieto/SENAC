@@ -2,13 +2,12 @@
     require_once "valida_acesso.php";
     require "config.php";
 
-    // TRAVA DE SEGURANÇA: Se não for Adm ou Técnico, expulsa para a home!
+    // BARRAR USUÁRIO
     if (!isset($_SESSION['perfil']) || ($_SESSION['perfil'] !== 'Administrador' && $_SESSION['perfil'] !== 'Tecnico')) {
         header("Location: home.php");
         exit;
     }
 
-    // Restringe os chamados caso não seja Administrador ou Técnico
     if($_SESSION['perfil'] != 'Administrador' && $_SESSION['perfil'] != 'Tecnico'){
         $sql = "SELECT * FROM chamados WHERE id_usuario = {$_SESSION['id']}";
     } else {
@@ -25,14 +24,14 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="utf-8" />
-  <title>Gerenciar Chamados - Memorialis</title>
+    <meta charset="utf-8" />
+    <title>Gerenciar Chamados - Memorialis</title>
 
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
-  <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <style>
+    <style>
     * {
         margin: 0;
         padding: 0;
@@ -148,15 +147,15 @@
     }
 
     @media (max-width: 1000px) {
-      .hide-on-small { display: none; }
+        .hide-on-small { display: none; }
     }
     @media (max-width: 390px) {
-      .hide-on-extra-small { display: none; }
+        .hide-on-extra-small { display: none; }
     }
     @media (max-width: 300px) {
-      .hide-on-very-small { display: none; }
+        .hide-on-very-small { display: none; }
     }
-  </style>
+    </style>
 </head>
 
 <body>

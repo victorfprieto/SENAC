@@ -38,7 +38,7 @@
 
         .row {
             width: 100%;
-            max-width: 700px;
+            max-width: 800px;
         }
 
         .card {
@@ -70,6 +70,7 @@
             align-items: center;
             gap: 36px;
             max-width: 100%;
+            flex-wrap: wrap;
         }
 
         .card-body .row div {
@@ -102,12 +103,15 @@
                 </div>
                 <div class="card-body">
                     <div class="row">
+                        <!-- Abrir Chamado (Visível para todos) -->
                         <div>
                             <a href="abrir_chamado.php" title="Abrir Solicitação">
                                 <img src="img/abrir_chamado.png" alt="Abrir Chamado">
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Abrir Chamado</p>
                         </div>
+
+                        <!-- Consultar Chamado (Visível para todos) -->
                         <div>
                             <a href="consultar_chamado.php" title="Consultar Chamados">
                                 <img src="img/consultar_chamado.png" alt="Consultar Chamado">
@@ -116,6 +120,7 @@
                         </div>
 
                         <?php 
+                            // Editar Chamado: Visível apenas para Administrador ou Tecnico
                             if (isset($_SESSION['perfil']) && ($_SESSION['perfil'] === 'Administrador' || $_SESSION['perfil'] === 'Tecnico')) { 
                         ?>
                         <div>
@@ -123,6 +128,19 @@
                                 <img src="img/editar_chamado.png" alt="Editar Chamado">
                             </a>
                             <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Editar Chamado</p>
+                        </div>
+                        <?php 
+                            } 
+                        ?>
+
+                        <?php 
+                            if (isset($_SESSION['perfil']) && $_SESSION['perfil'] === 'Administrador') { 
+                        ?>
+                        <div>
+                            <a href="autorizar_usuario.php" title="Autorizar Usuários">
+                                <img src="img/autorizar_usuario.png" alt="Autorizar Usuários">
+                            </a>
+                            <p style="margin-top: 10px; font-size: 0.85rem; color: #94a3b8;">Autorizar Usuários</p>
                         </div>
                         <?php 
                             } 

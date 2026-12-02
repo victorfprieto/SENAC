@@ -2,7 +2,7 @@
     require_once "valida_acesso.php";
     require_once "config.php";
 
-    // TRAVA DE SEGURANÇA: Apenas Administradores podem processar autorizações
+    // TRAVA DE SEGURANÇA
     if (!isset($_SESSION['perfil']) || $_SESSION['perfil'] !== 'Administrador') {
         header("Location: home.php");
         exit;

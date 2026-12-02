@@ -205,7 +205,7 @@
       ?>
 
       <div class="btn-voltar-container">
-          <a href="home.php" class="btn btn-voltar">Voltar para a Home</a>
+          <a href="home.php" class="btn btn-voltar">Voltar</a>
       </div>
   </div>
 

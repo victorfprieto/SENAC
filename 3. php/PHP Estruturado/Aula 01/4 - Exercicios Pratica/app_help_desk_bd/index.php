@@ -173,7 +173,6 @@
 
         .auth-footer-actions a:hover {
             color: var(--gold-light);
-            text-decoration: underline;
             text-underline-offset: 4px;
         }
 

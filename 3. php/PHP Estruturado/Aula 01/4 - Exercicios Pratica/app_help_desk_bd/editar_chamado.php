@@ -2,6 +2,12 @@
     require_once "valida_acesso.php";
     require "config.php";
 
+    // TRAVA DE SEGURANÇA: Se não for Adm ou Técnico, expulsa para a home!
+    if (!isset($_SESSION['perfil']) || ($_SESSION['perfil'] !== 'Administrador' && $_SESSION['perfil'] !== 'Tecnico')) {
+        header("Location: home.php");
+        exit;
+    }
+
     // Restringe os chamados caso não seja Administrador ou Técnico
     if($_SESSION['perfil'] != 'Administrador' && $_SESSION['perfil'] != 'Tecnico'){
         $sql = "SELECT * FROM chamados WHERE id_usuario = {$_SESSION['id']}";
@@ -13,6 +19,7 @@
 
     $sql_usuarios = "SELECT * FROM usuarios";
     $resusuarios = $conexao->query($sql_usuarios);
+
 ?>
 
 <!DOCTYPE html>
@@ -154,22 +161,22 @@
 
 <body>
 
-  <?php include_once "header.php"; ?>
+    <?php include_once "header.php"; ?>
 
-  <?php 
+    <?php 
     if(isset($_GET['delete']) && $_GET['delete'] === 'sucesso') { 
         echo "<script>alert('Chamado excluído com sucesso!');</script>";
     }    
-    
+
     if(isset($_GET['edicao']) && $_GET['edicao'] === 'sucesso') { 
         echo "<script>alert('Chamado editado com sucesso!');</script>";
     } else if(isset($_GET['edicao']) && $_GET['edicao'] === 'falha') {
         echo "<script>alert('Erro ao editar o chamado.');</script>";
     }
-  ?>
+    ?>
 
-  <div class="container">
-      <?php
+    <div class="container">
+        <?php
             if($qtd > 0){
                 print "<div class='table-responsive'>";
                 print "<table class='table table-hover table-bordered table-sm'>";
@@ -222,20 +229,20 @@
             } else {
                 print "<div class='alert-vazio'>Nenhum chamado encontrado.</div>";
             }
-      ?>
+        ?>
 
-      <div class="btn-voltar-container">
-          <a href="home.php" class="btn btn-voltar">Voltar</a>
-      </div>
-  </div>
+        <div class="btn-voltar-container">
+            <a href="home.php" class="btn btn-voltar">Voltar</a>
+        </div>
+    </div>
 
-  <script>
+    <script>
     function confirmDeletion(id) {
         if (confirm("Você realmente deseja excluir este chamado?")) {
             window.location.href = 'deletar_chamado.php?id=' + id;
         }
     }
-  </script>
+    </script>
 
 </body>
 </html>

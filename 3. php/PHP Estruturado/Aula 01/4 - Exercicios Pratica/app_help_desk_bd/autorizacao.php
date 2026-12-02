@@ -12,30 +12,23 @@
     $autorizar = $_GET['autorizar'] ?? '';
 
     if ($id_usuario > 0) {
-        $sql_busca = "SELECT perfil FROM usuarios WHERE id_usuario = $id_usuario";
-        $res_busca = $conexao->query($sql_busca);
-        if ($res_busca->num_rows > 0) {
-            $user_info = $res_busca->fetch_object();
-            
-            if ($autorizar === 'sim') {
-                $perfil_aprovado = $user_info->perfil; 
-                
-                $sql = "UPDATE usuarios SET perfil = '$perfil_aprovado' WHERE id_usuario = $id_usuario";
-                $conexao->query($sql);
-                
-                if ($perfil_aprovado === 'Administrador') {
-                    header('Location: autorizar_usuario.php?usuario=adm');
-                } else {
-                    header('Location: autorizar_usuario.php?usuario=tec');
-                }
-                exit;
-            } 
-            else if ($autorizar === 'nao') {
-                $sql = "UPDATE usuarios SET perfil = 'Usuario' WHERE id_usuario = $id_usuario";
-                $conexao->query($sql);
-                header('Location: autorizar_usuario.php?usuario=usuario');
-                exit;
-            }
+        if ($autorizar === 'simA') {
+            $sql = "UPDATE usuarios SET perfil = 'Administrador' WHERE id_usuario = $id_usuario";
+            $conexao->query($sql);
+            header('location: autorizar_usuario.php?usuario=adm');
+            exit;
+        } 
+        else if ($autorizar === 'simT') {
+            $sql = "UPDATE usuarios SET perfil = 'Tecnico' WHERE id_usuario = $id_usuario";
+            $conexao->query($sql);
+            header('location: autorizar_usuario.php?usuario=tec');
+            exit;
+        } 
+        else {
+            $sql = "UPDATE usuarios SET perfil = 'Usuario' WHERE id_usuario = $id_usuario";
+            $conexao->query($sql);
+            header('location: autorizar_usuario.php?usuario=usuario');
+            exit;
         }
     }
 

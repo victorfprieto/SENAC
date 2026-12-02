@@ -3,11 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cemitério Memorial - Login</title>
+    <title>Memorialis — Private Concierge</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     
     <style>
+        :root {
+            --bg-deep: #07090e;
+            --surface-glass: rgba(14, 18, 26, 0.65);
+            --border-hairline: rgba(212, 175, 55, 0.15);
+            --border-focus: rgba(212, 175, 55, 0.55);
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-ivory: #f4f2ec;
+            --text-muted: #8b92a2;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,186 +28,249 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #14171f;
-            color: #94a3b8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 50% 5%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 95%, rgba(20, 27, 42, 0.8) 0%, transparent 60%);
+            color: var(--text-muted);
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-        }
-
-        .container {
-            flex: 1;
-            display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
         }
 
-        .row {
+        .auth-wrapper {
             width: 100%;
-            max-width: 400px;
+            max-width: 440px;
         }
 
-        .card {
-            background-color: #1c212c;
-            border: 1px solid #2b3342;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
-            overflow: hidden;
+        .auth-card {
+            background: var(--surface-glass);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border-hairline);
+            border-radius: 36px;
+            padding: 56px 44px;
+            box-shadow: 
+                0 50px 100px -20px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+            position: relative;
         }
 
-        .card-header {
-            background-color: #1c212c;
+        .auth-header {
             text-align: center;
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #d4af37;
-            padding: 28px 24px 22px 24px;
-            border-bottom: 1px solid #2b3342;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
+            margin-bottom: 42px;
         }
 
-        .card-header h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 20px;
-            letter-spacing: 1px;
-            font-weight: 600;
-            color: #d4af37;
-        }
-
-        .card-header img {
-            height: 120px;
+        .brand-emblem {
+            height: 64px;
             width: auto;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6));
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        span {
-            color: #e2e8f0;
+        .brand-emblem:hover {
+            transform: scale(1.03);
         }
 
-        .card-body {
-            padding: 28px;
+        .auth-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.7rem;
+            font-weight: 500;
+            color: var(--text-ivory);
+            line-height: 1.1;
+            letter-spacing: 0.01em;
+            margin-bottom: 6px;
+        }
+
+        .auth-header h1 span {
+            color: var(--gold-primary);
+            font-style: italic;
+        }
+
+        .auth-header p {
+            font-size: 0.72rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            opacity: 0.7;
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 22px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-ivory);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 8px;
+            padding-left: 2px;
+            opacity: 0.75;
         }
 
         .form-control {
             width: 100%;
-            padding: 12px 16px;
-            font-size: 0.95rem;
-            font-family: 'Inter', sans-serif;
-            color: #f1f5f9;
-            background-color: #14171f;
-            border: 1px solid #323c50;
-            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.92rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 300;
+            color: var(--text-ivory);
+            background-color: rgba(7, 9, 14, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
             outline: none;
-            transition: all 0.2s ease;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-control:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background-color: rgba(7, 9, 14, 0.6);
         }
 
         .form-control:focus {
-            background-color: #1c212c;
-            border-color: #d4af37;
+            background-color: rgba(14, 18, 26, 0.9);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.08);
         }
 
         .form-control::placeholder {
-            color: #64748b;
+            color: #414756;
+            font-weight: 300;
         }
 
-        .register-prompt {
-            text-align: right;
-            margin-top: -6px;
-            margin-bottom: 18px;
-            font-size: 0.85rem;
+        /* Rodapé do formulário unificado e delicado */
+        .auth-footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+            margin-bottom: 30px;
+            padding: 0 4px;
+            font-size: 0.82rem;
         }
 
-        .register-prompt a {
-            color: #d4af37;
+        .auth-footer-actions span {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .auth-footer-actions a {
+            color: var(--gold-primary);
             text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            transition: all 0.25s ease;
         }
 
-        .register-prompt a:hover {
-            color: #f3d060;
+        .auth-footer-actions a:hover {
+            color: var(--gold-light);
             text-decoration: underline;
+            text-underline-offset: 4px;
         }
 
-        .text-danger {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            font-size: 0.875rem;
-            padding: 10px 14px;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(239, 68, 68, 0.2);
+        .alert-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            color: #fca5a5;
+            font-size: 0.82rem;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(248, 113, 113, 0.15);
+            text-align: center;
+            font-weight: 300;
         }
 
-        .btn {
+        .alert-success-box {
+            background-color: rgba(212, 175, 55, 0.06);
+            color: #e6cfa0;
+            font-size: 0.82rem;
+            padding: 14px 16px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            font-weight: 300;
+        }
+
+        .btn-submit {
             display: block;
             width: 100%;
-            padding: 12px 16px;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
+            padding: 16px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
             font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
             text-align: center;
+            color: #07090e;
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
             border: none;
-            border-radius: 8px;
+            border-radius: 50px;
             cursor: pointer;
-            transition: background-color 0.2s ease;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 30px -8px rgba(212, 175, 55, 0.35);
         }
 
-        .btn-info {
-            background-color: #2b3342;
-            color: #f1f5f9;
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #f9f1d0 0%, #e0bc45 100%);
+            box-shadow: 0 14px 35px -8px rgba(212, 175, 55, 0.5);
         }
 
-        .btn-info:hover {
-            background-color: #3b455c;
+        .btn-submit:active {
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="row">
-            <div class="card">
-                <div class="card-header">
-                    <img src="img/help-desk-logo.png" alt="Logo Cemitério">
-                    <h1>Acesso ao <span>Memorialis</span></h1>
-                </div>
-                <div class="card-body">
-                    <form action="valida_login.php" method="POST">
-                        <div class="form-group">
-                            <input name="email" type="email" class="form-control" placeholder="E-mail de acesso" required>
-                        </div>
-                        <div class="form-group">
-                            <input name="senha" type="password" class="form-control" placeholder="Senha" required>
-                        </div>
-
-                        <div class="register-prompt">
-                            <a href="cadastro.php">Cadastre-se aqui</a>
-                        </div>
-
-                        <?php if (isset($_GET['login']) && $_GET['login'] === 'erro') { ?>
-                            <div class="text-danger">Credenciais inválidas no registro!</div>
-                        <?php } ?>
-
-                        <?php if (isset($_GET['login']) && $_GET['login'] === 'erro2') { ?>
-                            <div class="text-danger">Identificação necessária para prosseguir.</div>
-                        <?php } ?>
-
-                        <button class="btn btn-info" type="submit">Entrar no Sistema</button>
-                    </form>
-                </div>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="img/help-desk-logo.png" alt="Logo Memorialis" class="brand-emblem">
+                <h1>Memorial<span>is</span></h1>
             </div>
+
+            <form action="valida_login.php" method="POST">
+                <div class="form-group">
+                    <label class="form-label">Identificação / E-mail</label>
+                    <input name="email" type="email" class="form-control" placeholder="nome@dominio.com" required autocomplete="email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Credencial de Acesso</label>
+                    <input name="senha" type="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+
+                <div class="auth-footer-actions">
+                    <a href="cadastro.php">Cadastre-se</a>
+                </div>
+
+                <?php if (isset($_GET['login']) && $_GET['login'] === 'erro') { ?>
+                    <div class="alert-box">Credenciais inválidas no registro.</div>
+                <?php } ?>
+
+                <?php if (isset($_GET['login']) && $_GET['login'] === 'erro2') { ?>
+                    <div class="alert-box">Identificação necessária para prosseguir.</div>
+                <?php } ?>
+
+                <?php if (isset($_GET['usuario']) && $_GET['usuario'] === 'sucesso') { ?>
+                    <div class="alert-success-box">Cadastro efetuado e aguardando validação.</div>
+                <?php } ?>
+
+                <button class="btn-submit" type="submit">Acessar Portal</button>
+            </form>
         </div>
     </div>
+
 </body>
 </html>

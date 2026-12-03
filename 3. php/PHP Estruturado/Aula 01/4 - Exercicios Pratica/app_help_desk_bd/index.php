@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memorialis — Login</title>
+    <title>Memorialis — Acolhimento & Gestão</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,16 +11,16 @@
     
     <style>
         :root {
-            --bg-canvas: #0c1117;
-            --bg-glow-warm: rgba(218, 184, 118, 0.09);
-            --bg-glow-sage: rgba(56, 82, 86, 0.16);
-            --card-surface: rgba(19, 26, 35, 0.72);
+            --bg-canvas: #07090c;
+            --bg-glow-warm: rgba(218, 184, 118, 0.07);
+            --bg-glow-sage: rgba(45, 66, 70, 0.14);
+            --card-surface: rgba(15, 21, 29, 0.82);
             --card-border: rgba(226, 200, 146, 0.18);
             --gold-warm: #d9b673;
             --gold-soft: #edd6a6;
             --ivory-text: #f7f4ee;
             --slate-muted: #9aa4b2;
-            --input-bg: rgba(10, 14, 20, 0.45);
+            --input-bg: rgba(8, 11, 16, 0.6);
         }
 
         * {
@@ -32,10 +32,6 @@
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-canvas);
-            background-image: 
-                radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-glow-warm) 0%, transparent 70%),
-                radial-gradient(circle at 15% 85%, var(--bg-glow-sage) 0%, transparent 55%),
-                radial-gradient(circle at 85% 80%, rgba(217, 182, 115, 0.04) 0%, transparent 50%);
             color: var(--slate-muted);
             min-height: 100vh;
             display: flex;
@@ -43,6 +39,25 @@
             justify-content: center;
             padding: 24px;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        .marble-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-color: var(--bg-canvas);
+            background-image: 
+                linear-gradient(rgba(7, 9, 12, 0.82), rgba(7, 9, 12, 0.82)), 
+                url('img/fundo_marmore.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        @keyframes driftParticles {
+            0% { transform: translateY(0px); opacity: 0.7; }
+            100% { transform: translateY(-10px); opacity: 1; }
         }
 
         .portal-container {
@@ -52,14 +67,8 @@
         }
 
         @keyframes gentleRise {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .portal-card {
@@ -70,13 +79,12 @@
             border-radius: 32px;
             padding: 48px 44px 44px;
             box-shadow: 
-                0 32px 64px -16px rgba(0, 0, 0, 0.65),
-                0 0 40px -10px rgba(217, 182, 115, 0.06),
+                0 32px 64px -16px rgba(0, 0, 0, 0.8),
+                0 0 40px -10px rgba(217, 182, 115, 0.05),
                 inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
             position: relative;
         }
 
-        /* Aura suave atrás do logotipo */
         .emblem-halo {
             position: relative;
             width: 84px;
@@ -124,6 +132,32 @@
             font-weight: 400;
         }
 
+        .soft-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 18px auto 0;
+        }
+
+        .soft-divider span {
+            width: 28px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(217, 182, 115, 0.45));
+        }
+
+        .soft-divider span:last-child {
+            background: linear-gradient(90deg, rgba(217, 182, 115, 0.45), transparent);
+        }
+
+        .soft-divider i {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--gold-warm);
+            opacity: 0.7;
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
@@ -155,11 +189,11 @@
 
         .form-control:hover {
             border-color: rgba(217, 182, 115, 0.35);
-            background-color: rgba(10, 14, 20, 0.65);
+            background-color: rgba(8, 11, 16, 0.75);
         }
 
         .form-control:focus {
-            background-color: rgba(15, 21, 30, 0.9);
+            background-color: rgba(14, 19, 27, 0.95);
             border-color: var(--gold-warm);
             box-shadow: 0 0 0 4px rgba(217, 182, 115, 0.12);
         }
@@ -210,10 +244,11 @@
             border-radius: 14px;
             cursor: pointer;
             transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 10px 25px -6px rgba(212, 175, 106, 0.35);
+            box-shadow: 0 4px 12px -2px rgba(212, 175, 106, 0.15);
         }
 
         .btn-submit:hover {
+            transform: translateY(-1px);
             background: linear-gradient(135deg, #f5e4bc 0%, #d9b46f 100%);
             box-shadow: 0 6px 16px -2px rgba(212, 175, 106, 0.25);
         }
@@ -242,11 +277,12 @@
 
         .portal-footer a:hover {
             color: var(--gold-soft);
-            text-underline-offset: 4px;
         }
     </style>
 </head>
 <body>
+
+    <div class="marble-backdrop"></div>
 
     <div class="portal-container">
         <div class="portal-card">
@@ -255,6 +291,11 @@
                     <img src="img/help-desk-logo.png" alt="Logo Memorialis" class="brand-emblem">
                 </div>
                 <h1>Memorial<span>is</span></h1>
+                <div class="soft-divider">
+                    <span></span>
+                    <i></i>
+                    <span></span>
+                </div>
             </div>
 
             <form action="valida_login.php" method="POST">

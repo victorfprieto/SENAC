@@ -1,0 +1,259 @@
+<?php
+    require_once "valida_acesso.php";
+    require_once "config.php";
+
+    // TRAVA DE SEGURANÇA
+    if (!isset($_SESSION['perfil']) || $_SESSION['perfil'] !== 'Administrador') {
+        header("Location: home.php");
+        exit;
+    }
+
+    $totalAbertos = 0; 
+    $totalAndamento = 0; 
+    $totalFinalizados = 0; 
+
+    $sql = "SELECT statuschamado FROM chamados"; 
+    $res = $conexao->query($sql); 
+
+    if ($res) { 
+        while ($row = $res->fetch_assoc()) { 
+            switch ($row['statuschamado']) { 
+                case 'Aberto': 
+                    $totalAbertos++; 
+                    break; 
+                case 'Andamento': 
+                    $totalAndamento++; 
+                    break; 
+                case 'Finalizado': 
+                    $totalFinalizados++; 
+                    break; 
+            } 
+        } 
+    }
+?>
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <title>Memorialis — Relatórios de Chamados</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #07090c;
+            --card-surface: rgba(15, 21, 29, 0.82);
+            --card-border: rgba(226, 200, 146, 0.18);
+            --gold-warm: #d9b673;
+            --gold-soft: #edd6a6;
+            --ivory-text: #f7f4ee;
+            --slate-muted: #9aa4b2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--slate-muted);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+        }
+
+        .marble-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-color: var(--bg-canvas);
+            background-image: 
+                linear-gradient(rgba(7, 9, 12, 0.82), rgba(7, 9, 12, 0.82)), 
+                url('img/fundo_marmore.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            animation: gentleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes gentleRise {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .row-container {
+            width: 100%;
+            max-width: 820px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-surface);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            box-shadow: 
+                0 32px 64px -16px rgba(0, 0, 0, 0.8),
+                0 0 40px -10px rgba(217, 182, 115, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .card-header {
+            background-color: transparent;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--ivory-text);
+            padding: 36px 24px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            letter-spacing: 0.02em;
+        }
+
+        .card-body {
+            padding: 48px 32px;
+        }
+
+        /* Grade flexível centralizada para os 3 itens de relatório */
+        .service-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            max-width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .action-item {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .action-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .action-icon-wrapper {
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 182, 115, 0.12) 0%, rgba(217, 182, 115, 0.02) 65%, transparent 75%);
+            border: 1px solid rgba(217, 182, 115, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover .action-icon-wrapper {
+            border-color: var(--gold-warm);
+            box-shadow: 0 10px 28px rgba(212, 175, 106, 0.2);
+        }
+
+        .card-body img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+            opacity: 0.9;
+            transition: opacity 0.2s ease;
+        }
+
+        .action-item:hover img {
+            opacity: 1;
+        }
+
+        .action-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .text-abertos { color: #fca5a5; }
+        .text-andamento { color: #f6ad55; }
+        .text-finalizados { color: #6ee7b7; }
+    </style>
+</head>
+
+<body>
+
+    <div class="marble-backdrop"></div>
+
+    <?php include_once "header.php"; ?>
+
+    <div class="container">
+        <div class="row-container">
+            <div class="card">
+                <div class="card-header">
+                    Relatórios de Chamados
+                </div>
+
+                <div class="card-body">
+                    <div class="service-grid">
+                        <!-- Chamados Abertos -->
+                        <div class="action-item">
+                            <a href="abertos.php" title="Chamados Abertos" style="text-decoration: none;">
+                                <div class="action-icon-wrapper">
+                                    <img src="img/abertos.png" alt="Abertos">
+                                </div>
+                            </a>
+                            <p class="action-label text-abertos">Abertos (<?php print($totalAbertos); ?>)</p>
+                        </div>
+
+                        <!-- Chamados em Andamento -->
+                        <div class="action-item">
+                            <a href="andamento.php" title="Chamados em Andamento" style="text-decoration: none;">
+                                <div class="action-icon-wrapper">
+                                    <img src="img/andamento.png" alt="Andamento">
+                                </div>
+                            </a>
+                            <p class="action-label text-andamento">Andamento (<?php print($totalAndamento); ?>)</p>
+                        </div>
+
+                        <!-- Chamados Finalizados -->
+                        <div class="action-item">
+                            <a href="finalizado.php" title="Chamados Finalizados" style="text-decoration: none;">
+                                <div class="action-icon-wrapper">
+                                    <img src="img/finalizados.png" alt="Finalizados">
+                                </div>
+                            </a>
+                            <p class="action-label text-finalizados">Finalizados (<?php print($totalFinalizados); ?>)</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

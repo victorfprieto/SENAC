@@ -2,7 +2,7 @@
     require_once "valida_acesso.php";
     require_once "config.php";
 
-    // TRAVA DE SEGURANÇA: Apenas Administradores podem acessar esta página
+    // TRAVA DE SEGURANÇA
     if (!isset($_SESSION['perfil']) || $_SESSION['perfil'] !== 'Administrador') {
         header("Location: home.php");
         exit;
@@ -13,13 +13,24 @@
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
-    <title>Autorizar Usuários - Memorialis</title>
+    <title>Memorialis — Autorizar Usuários</title>
 
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg-canvas: #07090c;
+            --card-surface: rgba(15, 21, 29, 0.85);
+            --card-border: rgba(226, 200, 146, 0.18);
+            --gold-warm: #d9b673;
+            --gold-soft: #edd6a6;
+            --ivory-text: #f7f4ee;
+            --slate-muted: #9aa4b2;
+        }
 
         * {
             margin: 0;
@@ -28,111 +39,163 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #14171f;
-            color: #94a3b8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--slate-muted);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-y: hidden;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .marble-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-color: var(--bg-canvas);
+            background-image: 
+                linear-gradient(rgba(7, 9, 12, 0.82), rgba(7, 9, 12, 0.82)), 
+                url('img/fundo_marmore.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .container {
             flex: 1;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
             padding: 40px 20px;
-            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: gentleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes gentleRise {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .table-responsive {
+            width: 100%;
             overflow-x: auto;
-            background-color: #1c212c;
-            border: 1px solid #2b3342;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
-            padding: 20px;
+            background: var(--card-surface);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: 
+                0 32px 64px -16px rgba(0, 0, 0, 0.8),
+                0 0 40px -10px rgba(217, 182, 115, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+            padding: 24px;
         }
 
         .table {
-            color: #cbd5e1;
+            color: var(--ivory-text);
             margin-bottom: 0;
+            width: 100%;
         }
 
         .thead-light th {
-            background-color: #14171f !important;
-            color: #d4af37 !important;
-            font-family: 'Cinzel', serif;
-            border-color: #2b3342 !important;
-            font-weight: 600;
+            background-color: rgba(10, 14, 20, 0.7) !important;
+            color: var(--gold-warm) !important;
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 1.15rem;
+            letter-spacing: 0.02em;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            font-weight: 500;
             text-align: center;
         }
 
         td, th {
             text-align: center;
-            border-color: #2b3342 !important;
+            border-color: rgba(255, 255, 255, 0.06) !important;
             vertical-align: middle !important;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            padding: 14px 10px !important;
         }
 
         .btn-sm {
-            padding: 6px 12px;
-            font-size: 0.85rem;
-            border-radius: 6px;
-            font-weight: 500;
+            padding: 8px 16px;
+            font-size: 0.78rem;
+            border-radius: 10px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
             margin: 2px;
         }
 
         .btn-success {
-            background-color: #d4af37;
-            border-color: #d4af37;
-            color: #14171f;
+            background: linear-gradient(135deg, #f2dfb3 0%, #d4af6a 100%);
+            border: none;
+            color: #10151c;
+            box-shadow: 0 4px 12px rgba(212, 175, 106, 0.15);
         }
 
         .btn-success:hover {
-            background-color: #f3d060;
-            border-color: #f3d060;
-            color: #14171f;
+            background: linear-gradient(135deg, #f5e4bc 0%, #d9b46f 100%);
+            color: #10151c;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(212, 175, 106, 0.25);
         }
 
         .btn-danger {
-            background-color: #7f1d1d;
-            border-color: #7f1d1d;
-            color: #fef2f2;
+            background-color: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: #fca5a5;
         }
 
         .btn-danger:hover {
-            background-color: #991b1b;
-            border-color: #991b1b;
+            background-color: rgba(220, 38, 38, 0.3);
+            border-color: rgba(248, 113, 113, 0.5);
+            color: #ffffff;
         }
 
         .btn-voltar-container {
             display: flex;
             justify-content: center;
-            margin-top: 24px;
+            margin-top: 28px;
+            width: 100%;
         }
 
         .btn-voltar {
-            background-color: #2b3342;
-            color: #f1f5f9;
-            border: 1px solid #323c50;
-            padding: 10px 30px;
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--slate-muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 32px;
             font-weight: 500;
-            border-radius: 8px;
-            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-radius: 14px;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            text-decoration: none;
         }
 
         .btn-voltar:hover {
-            background-color: #3b455c;
-            color: #d4af37;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: var(--ivory-text);
+            border-color: rgba(255, 255, 255, 0.15);
             text-decoration: none;
         }
 
         .alert-vazio {
-            background-color: #1c212c;
-            border: 1px solid #2b3342;
-            color: #94a3b8;
+            width: 100%;
+            background: var(--card-surface);
+            backdrop-filter: blur(28px);
+            border: 1px solid var(--card-border);
+            color: var(--slate-muted);
             text-align: center;
-            padding: 30px;
-            border-radius: 12px;
-            font-size: 1rem;
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 0.95rem;
             margin-bottom: 20px;
         }
 
@@ -146,6 +209,8 @@
 </head>
 
 <body>
+
+    <div class="marble-backdrop"></div>
 
     <?php include_once "header.php"; ?>
 
@@ -181,12 +246,12 @@
 
                 while($row = $res->fetch_object()){
                     print "<tr>";
-                    print "<td>#" . $row->id_usuario . "</td>";
-                    print "<td style='color: #f1f5f9; font-weight: 500;'>" . $row->nome . "</td>";
-                    print "<td class='hide-on-small'>" . $row->email . "</td>";
+                    print "<td style='font-weight: 500;'>#" . $row->id_usuario . "</td>";
+                    print "<td style='color: var(--ivory-text); font-weight: 500;'>" . $row->nome . "</td>";
+                    print "<td class='hide-on-small' style='color: var(--slate-muted);'>" . $row->email . "</td>";
                     
                     $perfil_solicitado = ($row->perfil == 'Pendente_Adm') ? 'Administrador' : 'Técnico';
-                    print "<td class='hide-on-small'>" . $perfil_solicitado . "</td>";
+                    print "<td class='hide-on-small' style='color: var(--gold-soft); font-weight: 500;'>" . $perfil_solicitado . "</td>";
             
                     if ($row->perfil == 'Pendente_Adm'){
                         print "<td>

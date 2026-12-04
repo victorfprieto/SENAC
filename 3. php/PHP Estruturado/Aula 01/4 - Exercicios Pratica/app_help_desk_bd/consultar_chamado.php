@@ -15,16 +15,30 @@ $resusuarios = $conexao->query($sql);
 $qtdusuarios = $resusuarios->num_rows;
 ?>
 
-<html>
+<!DOCTYPE html>
+<html lang="pt-br">
   <head>
     <meta charset="utf-8" />
-    <title>Consulta - Memorialis</title>
+    <title>Memorialis — Consulta de Chamados</title>
 
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
     <link rel="icon" href="img/help-desk-logo.png" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     
     <style>
+        :root {
+            --bg-canvas: #07090c;
+            --card-surface: rgba(15, 21, 29, 0.82);
+            --card-border: rgba(226, 200, 146, 0.18);
+            --gold-warm: #d9b673;
+            --gold-soft: #edd6a6;
+            --ivory-text: #f7f4ee;
+            --slate-muted: #9aa4b2;
+            --input-bg: rgba(8, 11, 16, 0.6);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -32,12 +46,28 @@ $qtdusuarios = $resusuarios->num_rows;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #14171f;
-            color: #94a3b8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--slate-muted);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            position: relative;
+        }
+
+        .marble-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-color: var(--bg-canvas);
+            background-image: 
+                linear-gradient(rgba(7, 9, 12, 0.82), rgba(7, 9, 12, 0.82)), 
+                url('img/fundo_marmore.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
         .container {
@@ -46,6 +76,12 @@ $qtdusuarios = $resusuarios->num_rows;
             align-items: center;
             justify-content: center;
             padding: 40px 20px;
+            animation: gentleRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes gentleRise {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .row-container {
@@ -56,109 +92,130 @@ $qtdusuarios = $resusuarios->num_rows;
 
         .card-consultar-chamado {
             width: 100%;
-            max-width: 650px;
+            max-width: 680px;
         }
 
         .card {
-            background-color: #1c212c;
-            border: 1px solid #2b3342;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+            background: var(--card-surface);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            box-shadow: 
+                0 32px 64px -16px rgba(0, 0, 0, 0.8),
+                0 0 40px -10px rgba(217, 182, 115, 0.05),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
             overflow: hidden;
         }
 
         .card-header {
-            background-color: #1c212c;
+            background-color: transparent;
             text-align: center;
-            font-family: 'Cinzel', serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #d4af37;
-            padding: 24px;
-            border-bottom: 1px solid #2b3342;
+            padding: 36px 24px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .card-header h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 20px;
-            letter-spacing: 1px;
-            font-weight: 600;
-            color: #d4af37;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            letter-spacing: 0.02em;
+            font-weight: 500;
+            color: var(--ivory-text);
             margin: 0;
         }
 
         .card-body {
-            padding: 28px;
+            padding: 36px;
         }
 
         .chamado-item {
-            background-color: #14171f !important;
-            border: 1px solid #323c50 !important;
-            border-radius: 8px !important;
-            margin-bottom: 16px;
+            background: rgba(10, 14, 20, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            border-radius: 16px !important;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .chamado-item:hover {
+            border-color: rgba(217, 182, 115, 0.25) !important;
+            background: rgba(10, 14, 20, 0.75) !important;
         }
 
         .chamado-item .card-body {
-            padding: 20px;
+            padding: 24px;
         }
 
         .card-title {
-            color: #f1f5f9;
-            font-family: 'Inter', sans-serif;
-            font-size: 1.1rem;
+            color: var(--ivory-text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.05rem;
             font-weight: 600;
         }
 
         .card-subtitle {
-            color: #94a3b8 !important;
-            font-size: 0.9rem;
+            color: var(--slate-muted) !important;
+            font-size: 0.85rem;
         }
 
         .card-text {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            margin-top: 8px;
+            color: #d6dce5;
+            font-size: 0.92rem;
+            margin-top: 10px;
+            font-weight: 300;
         }
 
         a {
             text-decoration: none;
-            color: #d4af37;
-            transition: color 0.2s ease;
+            color: var(--gold-warm);
+            transition: color 0.25s ease;
         }
 
         a:hover {
-            color: #f3d060;
+            color: var(--gold-soft);
             text-decoration: underline;
         }
 
         .btn {
             display: block;
             width: 100%;
-            padding: 12px 16px;
-            font-family: 'Inter', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
+            padding: 16px 24px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
             text-align: center;
             border: none;
-            border-radius: 8px;
+            border-radius: 14px;
             cursor: pointer;
-            transition: background-color 0.2s ease;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            text-decoration: none;
         }
 
-        .btn-warning {
-            background-color: #2b3342;
-            color: #f1f5f9;
-            border: 1px solid #323c50;
+        .btn-secondary-custom {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--slate-muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            outline: none !important;
+            box-shadow: none !important;
         }
 
-        .btn-warning:hover {
-            background-color: #3b455c;
-            color: #d4af37;
+        .btn-secondary-custom:hover, 
+        .btn-secondary-custom:focus, 
+        .btn-secondary-custom:active {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            color: var(--ivory-text) !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+            text-decoration: none;
+            outline: none !important;
+            box-shadow: none !important;
         }
     </style>
   </head>
 
   <body>
+
+    <div class="marble-backdrop"></div>
 
     <?php include_once "header.php"; ?>
 
@@ -178,8 +235,8 @@ $qtdusuarios = $resusuarios->num_rows;
                     <h6 class="card-subtitle mb-2">Categoria: <?php echo $row->categoria; ?></h6>
                     <p class="card-text"><strong>Descrição:</strong> <?php echo $row->descricao; ?></p>
                     
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 1px solid #2b3342; padding-top: 10px;">
-                        <h6 class="card-text" style="margin: 0; font-size: 0.85rem; color: #64748b;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 12px;">
+                        <h6 class="card-text" style="margin: 0; font-size: 0.8rem; color: #5b6575;">
                             Ordem de serviço: #<?php echo $row->id_chamado; ?>
                         </h6>
                         
@@ -190,7 +247,7 @@ $qtdusuarios = $resusuarios->num_rows;
                             $resusuarios->data_seek(0);
                             while ($user = $resusuarios->fetch_object()){
                                 if ($user->id_usuario == $idusuario){
-                                    echo '<span style="color: #4ade80; font-size: 0.85rem; font-weight: 500;">Usuário: '. $user->nome .'</span>';
+                                    echo '<span style="color: var(--gold-soft); font-size: 0.82rem; font-weight: 500;">Usuário: '. $user->nome .'</span>';
                                     break;
                                 }
                             }
@@ -203,7 +260,7 @@ $qtdusuarios = $resusuarios->num_rows;
               
               <div class="row mt-4" style="margin: 0;">
                 <div class="col-12 px-0">
-                  <a class="btn btn-lg btn-warning btn-block" href="home.php">Voltar</a>
+                  <a class="btn btn-lg btn-secondary-custom btn-block" href="home.php">Voltar</a>
                 </div>
               </div>
             </div>
